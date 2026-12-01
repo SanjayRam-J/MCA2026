@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Bonafide Certificate System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div>
+            <h1>👨‍🏫 Teacher Dashboard</h1>
+            <p style="margin: 0; color: white; opacity: 0.9;">Manage all bonafide requests</p>
+        </div>
+        <div class="header-buttons">
+            <a href="/teacher_logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <h2>Bonafide Requests</h2>
+            
+            {% if data %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#ID</th>
+                            <th>Student Name</th>
+                            <th>Roll No</th>
+                            <th>Department</th>
+                            <th>Reason</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                <td><strong>#{{ row[0] }}</strong></td>
+                                <td>{{ row[1] }}</td>
+                                <td>{{ row[2] }}</td>
+                                <td>{{ row[3] }}</td>
+                                <td>{{ row[4][:30] }}{% if row[4]|length > 30 %}...{% endif %}</td>
+                                <td>{{ row[5] }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ row[6]|lower }}">
+                                        {{ row[6] }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if row[6] == 'Pending' %}
+                                        <a href="/approve/{{ row[0] }}" class="btn btn-success" style="padding: 8px 12px; font-size: 13px; display: inline-block; margin-bottom: 5px;">✓ Approve</a>
+                                        <a href="/reject/{{ row[0] }}" class="btn btn-danger" style="padding: 8px 12px; font-size: 13px; display: inline-block;">✕ Reject</a>
+                                    {% else %}
+                                        <span style="color: #999;">--</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div style="text-align: center; padding: 40px 20px;">
+                    <p style="color: #999; font-size: 16px;">No requests found.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Bonafide Certificate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="centered">
+        <div class="card" style="max-width: 600px;">
+            <div style="text-align: center;">
+                <div class="logo">📋</div>
+                <h2 style="color: var(--primary-color);">Apply for Bonafide Certificate</h2>
+                <p class="subtitle">Submit your bonafide certificate application</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if message %}
+                <div class="alert alert-success" style="text-align: center;">
+                    ✓ {{ message }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label for="reason">Reason for Certificate</label>
+                    <textarea id="reason" name="reason" required placeholder="Please describe the purpose for your bonafide certificate " minlength="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Application</button>
+            </form>
+
+            <div class="footer" style="margin-top: 25px; text-align: center;">
+                <p><a href="/student">← Back to Dashboard</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

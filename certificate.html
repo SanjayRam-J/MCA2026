@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bonafide Certificate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* =====================================================
+           MAIN CERTIFICATE
+        ===================================================== */
+
+        .certificate {
+            width: 900px;
+            background: white;
+            padding: 60px;
+            border: 4px solid var(--primary-color);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            margin: 30px auto;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .certificate-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .certificate-header h1 {
+            color: var(--primary-color);
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .certificate-header .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        .certificate-body {
+            text-align: center;
+            margin: 40px 0;
+            line-height: 1.8;
+        }
+
+        .certificate-body p {
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+
+        /* =====================================================
+           STUDENT FIELDS
+        ===================================================== */
+
+        .certificate-field {
+            display: inline-block;
+            margin: 20px 30px;
+            vertical-align: top;
+        }
+
+        .certificate-field label {
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .certificate-field-value {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .certificate-footer {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .signature {
+            text-align: center;
+            width: 25%;
+            min-height: 120px;
+            position: relative;
+        }
+
+
+        /* =====================================================
+           DIGITAL SIGNATURE IMAGE
+        ===================================================== */
+
+        .signature-image {
+            display: block;
+
+            width: 150px;
+            height: 55px;
+
+            object-fit: contain;
+
+            margin: 0 auto 5px auto;
+
+            /* Prevent image from disappearing during printing */
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+
+        /* Signature line */
+
+        .signature-line {
+            border-top: 2px solid #333;
+            margin: 5px 0 5px 0;
+        }
+
+
+        /* Signature text */
+
+        .signature p {
+            margin: 5px 0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           DATE
+        ===================================================== */
+
+        .date-value {
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #555;
+            font-size: 14px;
+        }
+
+        .date-signature {
+            min-height: 120px;
+        }
+
+
+        /* =====================================================
+           DIGITAL SIGNATURE INFORMATION
+        ===================================================== */
+
+        .digital-signature {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #444;
+
+            border: 1px dashed #bbb;
+
+            padding: 14px 16px;
+
+            border-radius: 8px;
+
+            background: #fafafa;
+        }
+
+        .digital-signature strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #111;
+        }
+
+
+        /* =====================================================
+           WATERMARK
+        ===================================================== */
+
+        .watermark {
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%)
+                rotate(-45deg);
+
+            font-size: 120px;
+
+            color: rgba(0, 102, 204, 0.08);
+
+            font-weight: bold;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        /* =====================================================
+           CERTIFICATE CONTENT
+        ===================================================== */
+
+        .certificate-content {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 960px) {
+
+            .certificate {
+                width: 95%;
+                padding: 40px 20px;
+            }
+
+            .certificate-footer {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .signature {
+                width: 45%;
+            }
+        }
+
+
+        /* =====================================================
+           PRINT SETTINGS
+        ===================================================== */
+
+        @media print {
+
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+
+
+            /* Remove browser page background */
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+
+                background: white;
+
+                margin: 0;
+                padding: 0;
+
+                color: #000;
+
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+
+            /* Certificate */
+
+            .certificate {
+
+                box-shadow: none;
+
+                margin: 0;
+
+                width: 100%;
+                max-width: 100%;
+
+                padding: 16px;
+
+                border: 2px solid #000;
+
+                page-break-inside: avoid;
+                break-inside: avoid;
+
+                box-sizing: border-box;
+            }
+
+
+            /* Header */
+
+            .certificate-header h1 {
+                font-size: 28px;
+            }
+
+            .certificate-header .subtitle {
+                font-size: 12px;
+            }
+
+
+            /* Body */
+
+            .certificate-body {
+                margin: 20px 0;
+            }
+
+            .certificate-body p {
+                font-size: 12px;
+            }
+
+
+            /* Fields */
+
+            .certificate-field {
+                margin: 10px 12px;
+            }
+
+            .certificate-field label {
+                font-size: 11px;
+            }
+
+            .certificate-field-value {
+                font-size: 14px;
+            }
+
+
+            /* Footer */
+
+            .certificate-footer {
+
+                margin-top: 30px;
+
+                padding-top: 16px;
+
+                display: flex !important;
+
+                justify-content: space-around !important;
+
+                align-items: flex-end !important;
+
+                width: 100%;
+            }
+
+
+            .signature {
+
+                width: 30% !important;
+
+                display: block !important;
+
+                visibility: visible !important;
+
+                min-height: 100px;
+            }
+
+
+            /* =================================================
+               IMPORTANT:
+               FORCE SIGNATURE IMAGE TO PRINT
+            ================================================= */
+
+            .signature-image {
+
+                display: block !important;
+
+                visibility: visible !important;
+
+                opacity: 1 !important;
+
+                width: 150px !important;
+
+                height: 55px !important;
+
+                object-fit: contain !important;
+
+                margin: 0 auto 5px auto !important;
+
+                -webkit-print-color-adjust: exact !important;
+
+                print-color-adjust: exact !important;
+            }
+
+
+            /* Signature line */
+
+            .signature-line {
+
+                border-top: 2px solid #000 !important;
+
+                margin: 5px 0 !important;
+            }
+
+
+            /* Signature text */
+
+            .signature p {
+
+                font-size: 11px !important;
+
+                margin: 5px 0 !important;
+            }
+
+
+            /* Date */
+
+            .date-value {
+
+                font-size: 11px !important;
+
+                height: 55px;
+            }
+
+
+            /* Digital signature box */
+
+            .digital-signature {
+
+                font-size: 10px;
+
+                padding: 8px;
+
+                margin-top: 15px;
+
+                border: 1px dashed #888;
+
+                background: #fafafa !important;
+
+                -webkit-print-color-adjust: exact !important;
+
+                print-color-adjust: exact !important;
+            }
+
+
+            /* Hide watermark while printing */
+
+            .watermark {
+                display: none !important;
+            }
+
+
+            /* Hide buttons */
+
+            .no-print {
+                display: none !important;
+            }
+
+
+            /* Remove unwanted page breaks */
+
+            .certificate,
+            .certificate-content,
+            .certificate-footer {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="centered">
+
+    <!-- =====================================================
+         CERTIFICATE
+    ====================================================== -->
+
+    <div class="certificate">
+
+        <!-- Watermark -->
+
+        <div class="watermark">
+            ✓
+        </div>
+
+
+        <div class="certificate-content">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <div class="certificate-header">
+
+                <div style="font-size: 48px; margin-bottom: 10px;">
+                    🎓
+                </div>
+
+                <h1>
+                    BONAFIDE CERTIFICATE
+                </h1>
+
+                <p class="subtitle">
+                    {{ college_name }}
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 CERTIFICATE BODY
+            ================================================== -->
+
+            <div class="certificate-body">
+
+
+                <p style="
+                    font-size: 18px;
+                    font-weight: 600;
+                ">
+                    This is to certify that
+                </p>
+
+
+                <!-- Student Name -->
+
+                <div style="
+                    margin: 30px 0;
+                    font-size: 22px;
+                    font-weight: bold;
+                    color: var(--primary-color);
+                ">
+                    {{ student[0] }}
+                </div>
+
+
+                <p>
+                    is a bonafide student of this institution.
+                </p>
+
+
+                <!-- =================================================
+                     STUDENT INFORMATION
+                ================================================== -->
+
+                <div style="margin: 30px 0;">
+
+
+                    <!-- Roll Number -->
+
+                    <div class="certificate-field">
+
+                        <label>
+                            Roll Number
+                        </label>
+
+                        <div class="certificate-field-value">
+                            {{ student[1] }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Department -->
+
+                    <div class="certificate-field">
+
+                        <label>
+                            Department
+                        </label>
+
+                        <div class="certificate-field-value">
+                            {{ student[2] }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Year -->
+
+                    <div class="certificate-field">
+
+                        <label>
+                            Year
+                        </label>
+
+                        <div class="certificate-field-value">
+                            {{ student[3] }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PURPOSE
+                ================================================== -->
+
+                <div style="
+                    margin: 30px 0;
+                    padding: 20px;
+                    background: var(--primary-light);
+                    border-radius: 8px;
+                ">
+
+                    <p style="
+                        font-weight: 600;
+                        margin: 0 0 10px 0;
+                    ">
+                        Purpose:
+                    </p>
+
+                    <p style="
+                        margin: 0;
+                        color: #333;
+                    ">
+                        {{ student[4] }}
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     DATE / VALIDITY
+                ================================================== -->
+
+                <p style="margin: 30px 0;">
+
+                    This certificate is issued on
+                    {{ date }}
+                    and is valid for all official purposes.
+
+                </p>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SIGNATURE FOOTER
+            ================================================== -->
+
+            <div class="certificate-footer">
+
+                <!-- PRINCIPAL SIGNATURE -->
+                <div class="signature">
+
+                    <img
+                        src="{{ url_for('static', filename='image/signature_image.png') }}"
+                        class="signature-image"
+                        alt="Principal Signature"
+                    >
+
+                    <div class="signature-line"></div>
+
+                    <p>
+                        Principal / Director
+                    </p>
+
+                </div>
+
+
+                <!-- DEAN SIGNATURE -->
+                <div class="signature">
+
+                    <img
+                        src="{{ url_for('static', filename='image/signature_image.png') }}"
+                        class="signature-image"
+                        alt="Dean Signature"
+                    >
+
+                    <div class="signature-line"></div>
+
+                    <p>
+                        Dean of Academics
+                    </p>
+
+                </div>
+
+
+                <!-- DATE -->
+                <div class="signature">
+
+                    <div class="date-value">
+                        {{ date }}
+                    </div>
+
+                    <div class="signature-line"></div>
+
+                    <p>
+                        Date
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 DIGITAL SIGNATURE INFORMATION
+            ================================================== -->
+
+            <div class="digital-signature">
+
+                <strong>
+                    Digital Signature
+                </strong>
+
+                This certificate is digitally signed and verified
+                by {{ college_name }}.
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PRINT / BACK BUTTONS
+    ====================================================== -->
+
+    <div
+        class="no-print"
+        style="
+            text-align: center;
+            margin-top: 30px;
+        "
+    >
+
+        <button
+            onclick="window.print()"
+            class="btn btn-primary"
+            style="margin-right: 10px;"
+        >
+            🖨️ Print Certificate
+        </button>
+
+        <br><br>
+
+        <a
+            href="/student"
+            class="btn btn-secondary"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     OPTIONAL JAVASCRIPT
+========================================================== -->
+
+<script>
+
+    /*
+     * Make sure images are loaded before printing.
+     * This prevents the signature image from being missing
+     * if the user clicks Print immediately after opening
+     * the certificate.
+     */
+
+    window.addEventListener("beforeprint", function () {
+
+        const images = document.querySelectorAll(
+            ".signature-image"
+        );
+
+        images.forEach(function (img) {
+
+            img.style.display = "block";
+            img.style.visibility = "visible";
+            img.style.opacity = "1";
+
+        });
+
+    });
+
+
+    /*
+     * Print button
+     */
+
+    function printCertificate() {
+
+        window.print();
+
+    }
+
+</script>
+
+</body>
+</html>

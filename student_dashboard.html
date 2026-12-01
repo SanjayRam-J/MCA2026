@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Bonafide Certificate System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div>
+            <h1>🎓 Student Dashboard</h1>
+            <p style="margin: 0; color: white; opacity: 0.9;">Welcome, <strong>{{ username }}</strong></p>
+        </div>
+        <div class="header-buttons">
+            <a href="/apply" class="btn btn-primary">+ New Application</a>
+            <a href="/student_logout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <h3>Your Applications</h3>
+            
+            {% if data %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#ID</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Date & Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                <td><strong>#{{ row[0] }}</strong></td>
+                                <td>{{ row[1][:50] }}{% if row[1]|length > 50 %}...{% endif %}</td>
+                                <td>
+                                    <span class="status-badge status-{{ row[2]|lower }}">
+                                        {{ row[2] }}
+                                    </span>
+                                </td>
+                                <td>{{ row[3] }}</td>
+                                <td>
+                                    {% if row[2] == 'Approved' %}
+                                        <a href="/certificate/{{ row[0] }}" class="btn btn-success" style="padding: 8px 12px; font-size: 13px;">View Certificate</a>
+                                    {% else %}
+                                        <span style="color: #999;">--</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div style="text-align: center; padding: 40px 20px;">
+                    <p style="color: #999; font-size: 16px;">No applications yet.</p>
+                    <a href="/apply" class="btn btn-primary" style="display: inline-block; margin-top: 20px;">Submit Your First Application</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
